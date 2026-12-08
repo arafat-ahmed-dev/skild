@@ -7,6 +7,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import ClerkProvider from '../integrations/clerk/provider'
+import PostHogProvider from '../integrations/posthog/provider'
 
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
@@ -56,32 +57,34 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="font-sans antialiased wrap-anywhere">
         <ClerkProvider>
-          <div id="root-layout">
-            <header>
-              <div className="frame">
-                <Navbar/>
-                <Crosshair/>
-                <Crosshair/>
-              </div>
-            </header>
-            <main>
-              <div className="frame">
-                {children}
-              </div>
-            </main>
-          </div>
-          <TanStackDevtools
-            config={{
-              position: 'bottom-right',
-            }}
-            plugins={[
-              {
-                name: 'Tanstack Router',
-                render: <TanStackRouterDevtoolsPanel />,
-              },
-              TanStackQueryDevtools,
-            ]}
-          />
+          <PostHogProvider>
+            <div id="root-layout">
+              <header>
+                <div className="frame">
+                  <Navbar/>
+                  <Crosshair/>
+                  <Crosshair/>
+                </div>
+              </header>
+              <main>
+                <div className="frame">
+                  {children}
+                </div>
+              </main>
+            </div>
+            <TanStackDevtools
+              config={{
+                position: 'bottom-right',
+              }}
+              plugins={[
+                {
+                  name: 'Tanstack Router',
+                  render: <TanStackRouterDevtoolsPanel />,
+                },
+                TanStackQueryDevtools,
+              ]}
+            />
+          </PostHogProvider>
         </ClerkProvider>
         <Scripts />
       </body>
