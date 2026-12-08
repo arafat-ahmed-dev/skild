@@ -94,6 +94,22 @@ are the security boundary. See Clerk's [TanStack Start docs](https://clerk.com/d
 - Configure the production domain and any social connections in the Clerk dashboard.
 
 
+## Setting up PostHog
+
+1. Copy the project token from your PostHog project settings into `.env.local`:
+
+   ```bash
+   VITE_POSTHOG_PROJECT_TOKEN=phc_...
+   VITE_POSTHOG_HOST=https://us.i.posthog.com
+   ```
+
+2. Set the same variables in the production environment.
+
+`src/integrations/posthog/provider.tsx` initializes `posthog-js` in the browser only. It
+captures `$pageview` on each client-side route change, plus autocapture and page leaves.
+Without a token, the app runs without analytics (in development, it shows an error).
+
+
 ## Shadcn
 
 Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
